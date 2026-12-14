@@ -32,7 +32,7 @@ English is the default language; Brazilian Portuguese is used automatically when
 ## Download
 
 <p align="center">
-  <a href="https://github.com/laiongabriel/minimal-cam/releases/latest">
+  <a href="https://github.com/laiongabriel/minimal-cam/releases/download/v1.0.0/MinimalCam-1.0.0.apk">
     <img src="https://img.shields.io/badge/Download-MinimalCam--1.0.0.apk-000000?style=for-the-badge&logo=android&logoColor=white" alt="Download MinimalCam-1.0.0.apk">
   </a>
 </p>
