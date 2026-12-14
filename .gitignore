@@ -1,0 +1,13 @@
+AGENTS.md
+.gradle/
+.idea/
+build/
+local.properties
+keystore/
+keystore.properties
+*.iml
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+.cxx/
