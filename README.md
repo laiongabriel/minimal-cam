@@ -29,6 +29,10 @@ Minimal Cam is a small camera app built with Kotlin and Jetpack Compose. It gets
 
 English is the default language; Brazilian Portuguese is used automatically when the device is set to `pt-BR`.
 
+## Why Minimal Cam exists
+
+Minimal Cam started from frustration with Samsung's stock camera — especially the heavy forced smoothing in recent versions — and with third-party camera apps that felt cluttered, ugly, or unintuitive. The goal is a camera that is practical, simple, and intuitive, with image quality as the priority: on supported devices, including the Galaxy A57, it turns off the camera driver's edge enhancement and noise reduction (`EDGE_MODE` / `NOISE_REDUCTION_MODE = OFF`) so photos keep natural sensor detail instead of Samsung's over-processed look.
+
 ## Download
 
 <p align="center">
