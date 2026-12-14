@@ -6,6 +6,9 @@ plugins {
     alias(libs.plugins.ktlint)
 }
 
+val appVersionName = "1.0.0"
+val appVersionCode = 1
+
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.exists()) {
@@ -27,8 +30,8 @@ android {
         applicationId = "com.laion.minimalcam"
         minSdk = 29
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -66,6 +69,19 @@ android {
 
     buildFeatures {
         compose = true
+    }
+}
+
+tasks.register<Copy>("stageRelease") {
+    group = "distribution"
+    description = "Stages the signed release APK and AAB with the app name and version."
+    dependsOn("assembleRelease", "bundleRelease")
+    into(layout.buildDirectory.dir("outputs/staged"))
+    from(layout.buildDirectory.file("outputs/apk/release/app-release.apk")) {
+        rename { "MinimalCam-$appVersionName.apk" }
+    }
+    from(layout.buildDirectory.file("outputs/bundle/release/app-release.aab")) {
+        rename { "MinimalCam-$appVersionName.aab" }
     }
 }
 

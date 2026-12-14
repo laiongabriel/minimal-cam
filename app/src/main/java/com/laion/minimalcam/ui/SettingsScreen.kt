@@ -275,9 +275,17 @@ private fun GeneralSettings(
         title = stringResource(R.string.settings_grid),
         options = GridStyle.entries,
         selected = state.gridStyle,
-        label = { it.label },
+        label = { gridStyleLabel(it) },
         onSelected = viewModel::setGridStyle,
     )
+}
+
+@Composable
+private fun gridStyleLabel(style: GridStyle): String = when (style) {
+    GridStyle.OFF -> stringResource(R.string.grid_off)
+    GridStyle.THIRDS -> "3×3"
+    GridStyle.QUARTERS -> "4×4"
+    GridStyle.GOLDEN -> stringResource(R.string.grid_golden)
 }
 
 @Composable
@@ -345,7 +353,7 @@ private fun <T> ChoiceSetting(
     title: String,
     options: List<T>,
     selected: T,
-    label: (T) -> String,
+    label: @Composable (T) -> String,
     onSelected: (T) -> Unit,
 ) {
     Column(

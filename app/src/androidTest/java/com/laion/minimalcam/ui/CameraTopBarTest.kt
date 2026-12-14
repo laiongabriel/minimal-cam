@@ -1,5 +1,6 @@
 package com.laion.minimalcam.ui
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,9 +11,11 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.laion.minimalcam.CaptureAspectRatio
 import com.laion.minimalcam.FlashMode
+import com.laion.minimalcam.R
 import com.laion.minimalcam.ui.theme.Ink
 import com.laion.minimalcam.ui.theme.MinimalCamTheme
 import org.junit.Assert.assertEquals
@@ -63,7 +66,9 @@ class CameraTopBarTest {
             }
         }
 
-        composeRule.onNodeWithContentDescription("Modo noturno").assertDoesNotExist()
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        composeRule.onNodeWithContentDescription(context.getString(R.string.night_mode))
+            .assertDoesNotExist()
     }
 
     @Composable

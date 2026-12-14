@@ -1,5 +1,6 @@
 package com.laion.minimalcam.ui
 
+import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -9,9 +10,12 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.laion.minimalcam.CameraLens
 import com.laion.minimalcam.CaptureMode
+import com.laion.minimalcam.R
+import com.laion.minimalcam.formatZoomFactor
 import com.laion.minimalcam.ui.theme.MinimalCamTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -32,7 +36,7 @@ class CaptureBarTest {
             }
         }
 
-        composeRule.onNodeWithText("0,6×").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText(formatZoomFactor(0.57f)).assertIsDisplayed().performClick()
 
         assertEquals(CameraLens.ULTRAWIDE, selected)
     }
@@ -49,11 +53,11 @@ class CaptureBarTest {
             }
         }
 
-        composeRule.onNodeWithText("0,6×").assertIsDisplayed()
+        composeRule.onNodeWithText(formatZoomFactor(0.57f)).assertIsDisplayed()
         composeRule.runOnIdle { front = true }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText("0,6×").assertDoesNotExist()
+        composeRule.onNodeWithText(formatZoomFactor(0.57f)).assertDoesNotExist()
     }
 
     @Test
@@ -67,12 +71,14 @@ class CaptureBarTest {
             }
         }
 
-        composeRule.onNodeWithText("FOTO").assertDoesNotExist()
-        composeRule.onNodeWithContentDescription("Tirar foto durante o vídeo")
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        composeRule.onNodeWithText(context.getString(R.string.mode_photo).uppercase())
+            .assertDoesNotExist()
+        composeRule.onNodeWithContentDescription(context.getString(R.string.video_take_photo))
             .assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Pausar gravação")
+        composeRule.onNodeWithContentDescription(context.getString(R.string.pause_recording))
             .assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Parar gravação")
+        composeRule.onNodeWithContentDescription(context.getString(R.string.shutter_stop_recording))
             .assertIsDisplayed()
     }
 

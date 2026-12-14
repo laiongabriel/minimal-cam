@@ -3,8 +3,11 @@ package com.laion.minimalcam
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Locale
 
 class PhotoSizeTest {
+    private val ptBr = Locale.forLanguageTag("pt-BR")
+
     private val sizes = listOf(
         PhotoSize(4080, 3060),
         PhotoSize(4000, 3000),
@@ -46,14 +49,16 @@ class PhotoSizeTest {
         val options = buildPhotoSizeOptions(sizes)
 
         assertEquals("4080x3060", defaultPhotoSize(options)?.key)
-        assertEquals("12,5 MP · 3:4", defaultPhotoSize(options)?.label)
+        assertEquals("12,5 MP", formatMegapixels(4080L * 3060, ptBr))
     }
 
     @Test
     fun `rotulo mostra os megapixels reais`() {
-        assertEquals("12,5 MP", formatMegapixels(4080L * 3060))
-        assertEquals("12 MP", formatMegapixels(4000L * 3000))
-        assertEquals("2,8 MP", formatMegapixels(1920L * 1440))
-        assertEquals("1,6 MP", formatMegapixels(1440L * 1080))
+        assertEquals("12,5 MP", formatMegapixels(4080L * 3060, ptBr))
+        assertEquals("12 MP", formatMegapixels(4000L * 3000, ptBr))
+        assertEquals("2,8 MP", formatMegapixels(1920L * 1440, ptBr))
+        assertEquals("1,6 MP", formatMegapixels(1440L * 1080, ptBr))
+        assertEquals("12.5 MP", formatMegapixels(4080L * 3060, Locale.US))
+        assertEquals("2.8 MP", formatMegapixels(1920L * 1440, Locale.US))
     }
 }

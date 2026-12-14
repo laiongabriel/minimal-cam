@@ -3,6 +3,7 @@ package com.laion.minimalcam
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import java.util.Locale
 
 class LensMathTest {
     @Test
@@ -15,7 +16,8 @@ class LensMathTest {
         )
 
         assertEquals(0.57f, factor!!, 0.01f)
-        assertEquals("0,6×", formatZoomFactor(factor))
+        assertEquals("0,6×", formatZoomFactor(factor, Locale.forLanguageTag("pt-BR")))
+        assertEquals("0.6×", formatZoomFactor(factor, Locale.US))
     }
 
     @Test

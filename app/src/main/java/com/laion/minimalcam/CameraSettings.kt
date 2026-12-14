@@ -134,11 +134,11 @@ enum class PhotoFormat(val label: String) {
     ULTRA_HDR("Ultra HDR"),
 }
 
-enum class GridStyle(val label: String) {
-    OFF("Desligada"),
-    THIRDS("3×3"),
-    QUARTERS("4×4"),
-    GOLDEN("Áurea"),
+enum class GridStyle {
+    OFF,
+    THIRDS,
+    QUARTERS,
+    GOLDEN,
     ;
 
     val lineFractions: List<Float>
@@ -152,19 +152,19 @@ enum class GridStyle(val label: String) {
 
 val PHOTO_QUALITY_OPTIONS = listOf(100, 95, 90, 85)
 
-fun formatMegapixels(area: Long): String {
+fun formatMegapixels(area: Long, locale: Locale = Locale.getDefault()): String {
     val megapixels = area / 1_000_000.0
     val rounded = round(megapixels * 10) / 10
     val number = if (rounded % 1.0 == 0.0) {
         rounded.toInt().toString()
     } else {
-        String.format(Locale.forLanguageTag("pt-BR"), "%.1f", rounded)
+        String.format(locale, "%.1f", rounded)
     }
     return "$number MP"
 }
 
-fun formatZoomFactor(factor: Float): String =
-    String.format(Locale.forLanguageTag("pt-BR"), "%.1f×", factor)
+fun formatZoomFactor(factor: Float, locale: Locale = Locale.getDefault()): String =
+    String.format(locale, "%.1f×", factor)
 
 internal fun iconRotationForGravity(
     x: Float,

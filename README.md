@@ -1,107 +1,130 @@
-# Minimal Cam
+<p align="center">
+  <img src="docs/icon.svg" alt="Minimal Cam icon" width="128">
+</p>
 
-Câmera Android minimalista feita em Kotlin e Jetpack Compose: interface escura, sem anúncios, sem rede e sem rastreamento. Salva fotos e vídeos direto na galeria do sistema, na pasta `MinimalCam`.
+<h1 align="center">Minimal Cam</h1>
 
-## Recursos
+<p align="center">
+  <em>A quiet, open-source camera for Android.</em>
+</p>
 
-- **Foto e vídeo** com troca por gesto: arraste na vertical para alternar entre câmera frontal e traseira; na horizontal, para alternar entre foto e vídeo.
-- **Lentes reais do aparelho**: traseira, frontal e ultrawide (detectada automaticamente pela abertura da lente). O que o aparelho não suporta não aparece.
-- **Resoluções reais** por lente, lidas da câmera: foto em Full (proporção da tela), 9:16, 3:4 e 1:1; vídeo em 9:16 e 3:4.
-- **Controles de captura**: flash (traseiro ou flash de tela na frontal), temporizador de 3, 5 ou 10 s, exposição manual vertical, zoom por pinça, grade (desligada, 3×3, 4×4 e áurea) e foco/medição ao tocar no visor.
-- **Modo noturno e HDR automático** quando a câmera do aparelho oferece suporte.
-- **Foto durante o vídeo** quando a combinação de câmeras do aparelho permite; o botão some quando não é possível.
-- **Qualidade JPEG** em 100%, 95%, 90% ou 85% e gravação em 1080p, 720p ou outras qualidades suportadas pelo aparelho, com 60 fps quando disponível para a resolução escolhida.
-- **Galeria integrada** com grade, visualizador com zoom 1×–5× e duplo toque 1×↔2,5×, filmstrip de miniaturas, seleção múltipla, compartilhar, apagar e abrir vídeos no player externo do sistema.
-- **Tela sempre em retrato**: ao girar o aparelho, apenas os ícones da câmera acompanham a gravidade.
+<p align="center">
+  <a href="https://github.com/laiongabriel/minimal-cam/releases/latest"><img src="https://img.shields.io/github/v/release/laiongabriel/minimal-cam?style=flat-square&color=000000&label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/laiongabriel/minimal-cam?style=flat-square&color=000000" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/Android-10%2B-000000?style=flat-square&logo=android&logoColor=white" alt="Android 10+">
+  <img src="https://img.shields.io/badge/Kotlin-Compose-000000?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin & Jetpack Compose">
+</p>
 
-## Privacidade e permissões
+<p align="center">
+  <img src="docs/screenshots/camera.png" alt="Camera screen" width="160">
+  &nbsp;
+  <img src="docs/screenshots/video.png" alt="Video in the gallery" width="160">
+  &nbsp;
+  <img src="docs/screenshots/photo.png" alt="Photo in the gallery" width="160">
+  &nbsp;
+  <img src="docs/screenshots/settings.png" alt="Settings" width="160">
+</p>
 
-- Não usa internet, localização, analytics nem backup em nuvem.
-- **Câmera**: pedida ao abrir o app.
-- **Microfone**: pedida apenas ao entrar em modo vídeo; se negada, o vídeo é gravado sem áudio.
-- **Fotos e vídeos**: pedida ao abrir a galeria para mostrar mídias antigas da pasta `MinimalCam`. Sem a permissão, só aparece o que o próprio app criou; o acesso parcial do Android 14 é aceito.
+Minimal Cam is a small camera app built with Kotlin and Jetpack Compose. It gets out of the way: one screen, no accounts, no ads, no network access, and no tracking. Photos and videos are saved straight to your gallery in the `MinimalCam` folder.
 
-As mídias são gravadas com `MediaStore` em `Pictures/MinimalCam` e `Movies/MinimalCam`.
+English is the default language; Brazilian Portuguese is used automatically when the device is set to `pt-BR`.
 
-## Requisitos
+## Download
 
-- Android 10 ou superior (`minSdk 29`)
-- JDK 17
-- Android SDK com API 37 (`compileSdk 37`, `buildToolsVersion 37.0.0`)
-- Windows, macOS ou Linux com o Gradle Wrapper incluído no projeto
+<p align="center">
+  <a href="https://github.com/laiongabriel/minimal-cam/releases/latest">
+    <img src="https://img.shields.io/badge/Download-MinimalCam--1.0.0.apk-000000?style=for-the-badge&logo=android&logoColor=white" alt="Download MinimalCam-1.0.0.apk">
+  </a>
+</p>
 
-## Como compilar e testar
+| Android | Package | Size |
+| --- | --- | --- |
+| 10 or newer (API 29+) | `com.laion.minimalcam` | ~4.3 MB |
 
-No Windows (PowerShell):
+You can also browse [all releases](https://github.com/laiongabriel/minimal-cam/releases) or build it yourself from source.
+
+## Screenshots
+
+The four screens above are captured on the Android Emulator using its virtual camera scene.
+
+| | |
+| --- | --- |
+| **Camera** — one screen, the controls you need | **Photo** — zoom from 1× to 5×, double-tap 1× ↔ 2.5× |
+| **Video** — poster and duration, opens in your system player | **Settings** — only the sizes and modes your camera supports |
+
+## Features
+
+- **Photo and video** with swipe gestures: drag vertically to switch between back and front cameras; drag horizontally to switch between photo and video.
+- **Real camera hardware**: back, front, and ultrawide (auto-detected by field of view) plus only the photo and video sizes the device actually exposes.
+- **Aspect ratios without hidden crops**: Full (screen ratio, when the camera offers a matching size), 9:16, 3:4, and 1:1 for photos; 9:16 and 3:4 for video.
+- **Manual controls**: flash (back LED or front screen flash), 3/5/10-second timer, vertical exposure slider, tap to focus and meter, pinch to zoom, and grid overlays (3×3, 4×4, golden ratio).
+- **Optional camera modes**: Auto HDR, night mode, Ultra HDR, stabilization, and 60 fps appear only when the camera reports support.
+- **Photo during video** when the device can bind both use cases; the button hides itself when it cannot.
+- **JPEG quality** 100%, 95%, 90%, or 85%; real video resolutions and frame rates with automatic fallback to 30 fps when needed.
+- **Built-in gallery**: grid, filmstrip viewer, multi-select, share, delete, and zoom. Videos open in the external player via `ACTION_VIEW` — there is no built-in media player.
+- **Portrait-first**: the camera, gallery, and settings stay in portrait; when you rotate the phone, only the camera icons follow gravity.
+
+## Privacy and permissions
+
+- **No internet permission, no location, no analytics, no cloud backup.**
+- **Camera** — requested when the app opens.
+- **Microphone** — requested only when you switch to video; if denied, video records without audio.
+- **Photos and videos** — requested when you open the gallery so older media from `MinimalCam` is visible. The Android 14 partial-access option is accepted.
+
+Media is written through `MediaStore` to `Pictures/MinimalCam` and `Movies/MinimalCam`.
+
+## Build from source
+
+Requirements: JDK 17 and the Android SDK with API 37 (`compileSdk 37`, `buildToolsVersion 37.0.0`).
 
 ```powershell
-# Verificação completa: compilação, lint, ktlint e testes unitários
+# Compile, run lint, ktlint, and unit tests
 .\gradlew.bat check
 
-# Testes instrumentados de UI (precisa de um aparelho ou emulador conectado)
+# Instrumented Compose UI tests (device or emulator connected)
 .\gradlew.bat connectedDebugAndroidTest
 
-# APK de desenvolvimento
+# Debug APK
 .\gradlew.bat assembleDebug
+
+# Signed release APK + AAB staged with versioned names
+.\gradlew.bat stageRelease
 ```
 
-No macOS ou Linux, use `./gradlew` no lugar de `.\gradlew.bat`.
+On macOS or Linux use `./gradlew` instead of `.\gradlew.bat`.
 
-Para instalar o APK de desenvolvimento em um aparelho conectado:
+The staged release files are written to `app/build/outputs/staged/` as `MinimalCam-<version>.apk` and `MinimalCam-<version>.aab`.
 
-```powershell
-adb install -r app\build\outputs\apk\debug\app-debug.apk
-```
+Release signing reads `keystore.properties` and the keystore file it points to. Neither is committed to Git — see `.gitignore`. Without `keystore.properties`, Gradle produces an unsigned release build.
 
-## Build de release
-
-O build de release usa `keystore.properties` e o arquivo de chave indicado nele. Os dois ficam fora do Git (veja `.gitignore`) e precisam existir localmente:
-
-```properties
-storeFile=keystore/minimal-cam.jks
-storePassword=...
-keyAlias=...
-keyPassword=...
-```
-
-```powershell
-.\gradlew.bat bundleRelease assembleRelease
-```
-
-Saídas:
-
-- `app/build/outputs/apk/release/app-release.apk`
-- `app/build/outputs/bundle/release/app-release.aab`
-
-Sem `keystore.properties`, o Gradle gera um build de release não assinado.
-
-## Estrutura do projeto
+## Project layout
 
 ```text
 app/src/main/java/com/laion/minimalcam/
-├── CameraViewModel.kt      Estado da câmera, bind do CameraX, captura, vídeo e ajustes
-├── CameraSettings.kt       Modelo de ajustes, tamanhos reais e persistência
-├── CaptureQuality.kt       Construção do ImageCapture com o tamanho/proporção escolhidos
-├── CameraSounds.kt         Sons de captura e início de vídeo
-├── FrontPhotoMirror.kt     Espelhamento da foto frontal via EXIF
-├── Gallery*.kt             Consulta ao MediaStore e ações da galeria
-├── MainActivity.kt         Permissão de câmera e entrada do Compose
-└── ui/                     Telas e componentes Compose (câmera, ajustes, galeria, tema)
-app/src/test/               Testes unitários (tamanhos, gestos, fps, permissões etc.)
-app/src/androidTest/        Testes de UI com Compose
+├── CameraViewModel.kt      Camera state, CameraX binding, capture, video, settings
+├── CameraSettings.kt       Settings model, real sizes, persistence, formatting
+├── CaptureQuality.kt       ImageCapture setup for the chosen size and format
+├── CameraSounds.kt         Shutter and video-start sounds
+├── FrontPhotoMirror.kt     Mirrors front photos via EXIF (no JPEG re-encode)
+├── Gallery*.kt             MediaStore queries and gallery actions
+├── MainActivity.kt         Camera permission and Compose entry point
+└── ui/                     Compose screens and components (camera, settings, gallery, theme)
+app/src/test/               Unit tests
+app/src/androidTest/        Compose UI tests
+docs/                       README icon and screenshots
 ```
 
-## Compatibilidade
+## Compatibility
 
-O app foi desenvolvido e testado em um Galaxy A57 (SM-A576B). Recursos dependem do que cada câmera expõe via Camera2/CameraX: lentes, resoluções, HDR, modo noturno, Ultra HDR, estabilização, 60 fps e foto durante vídeo só aparecem quando detectados. Em outros aparelhos, o comportamento da qualidade de imagem e de alguns modos pode variar conforme o fabricante.
+Developed and tested on a Samsung Galaxy A57 (SM-A576B) running Android 17, and exercised on an Android 15 emulator. Hardware-dependent features vary by device and manufacturer: lenses, HDR, night mode, Ultra HDR, stabilization, 60 fps, and photo during video are enabled only when the camera advertises them.
 
-## Créditos e licenças
+## Credits
 
-- Fonte **Archivo** — SIL Open Font License 1.1 (`licenses/Archivo-OFL.txt`).
-- Sons de captura do AOSP (`camera_click.ogg` e `video_record.ogg`) — Apache License 2.0 (detalhes em `THIRD_PARTY_NOTICES.md`).
-- Ícone da câmera baseado no SVG `photo-camera-svgrepo-com.svg` do SVG Repo.
-- Bibliotecas: AndroidX, Jetpack Compose, CameraX, Coil e ExifInterface.
+- **Archivo** font — SIL Open Font License 1.1 (`licenses/Archivo-OFL.txt`).
+- AOSP camera sounds (`camera_click.ogg`, `video_record.ogg`) — Apache License 2.0 (`THIRD_PARTY_NOTICES.md`).
+- Camera glyph based on `photo-camera-svgrepo-com.svg` from SVG Repo.
+- Built with AndroidX, Jetpack Compose, CameraX, Coil, and ExifInterface.
 
-## Licença
+## License
 
-O código deste projeto está sob a licença MIT (`LICENSE`). Os componentes de terceiros mantêm as licenças indicadas acima.
+Source code is available under the [MIT License](LICENSE). Third-party components keep their own terms listed above and in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
