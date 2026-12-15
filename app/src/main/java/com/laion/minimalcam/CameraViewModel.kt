@@ -231,7 +231,9 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
     private var cameraProvider: ProcessCameraProvider? = null
     private var camera: Camera? = null
     private var imageCapture: ImageCapture? = null
+    private var videoCapture: VideoCapture<Recorder>? = null
     private var videoRecorder: Recorder? = null
+    private var deviceOrientation = 0
     private var recording: Recording? = null
     private var recordingStartedAtElapsed = 0L
     private var currentZoom = 1f
@@ -261,6 +263,22 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                 null
             }
         }, mainExecutor)
+    }
+
+    fun setDeviceOrientation(degrees: Int) {
+        val normalized = ((degrees % 360) + 360) % 360
+        if (normalized == deviceOrientation) return
+        deviceOrientation = normalized
+        Log.i(TAG, "Orientação do aparelho: $normalized")
+    }
+
+    private fun captureTargetRotation(): Int = when (
+        captureRotationForOrientation(deviceOrientation)
+    ) {
+        90 -> Surface.ROTATION_90
+        180 -> Surface.ROTATION_180
+        270 -> Surface.ROTATION_270
+        else -> Surface.ROTATION_0
     }
 
     fun bindPreview(
@@ -536,6 +554,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                 val boundPhotoFormat: PhotoFormat
                 val boundNightMode: Boolean
                 var boundFps = selectedFps
+                val captureRotation = captureTargetRotation()
                 if (captureMode == CaptureMode.VIDEO) {
                     val photoOptions = when (effectiveLens) {
                         CameraLens.BACK -> backPhotoSizeOptions
@@ -552,7 +571,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                         }.getOrNull() ?: return null
                         val video = runCatching {
                             val builder = VideoCapture.Builder(recorder)
-                                .setTargetRotation(Surface.ROTATION_0)
+                                .setTargetRotation(captureRotation)
                                 .setMirrorMode(MirrorMode.MIRROR_MODE_ON_FRONT_ONLY)
                                 .setTargetFrameRate(Range(fps, fps))
                             if (stabilizationEnabled) {
@@ -576,6 +595,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                             photoOptions = photoOptions,
                             jpegQuality = settings.photoQuality,
                             photoFormat = effectivePhotoFormat,
+                            targetRotation = captureRotation,
                             videoAspectLabel = videoAspect.label,
                         ) ?: return null
                         return VideoBound(binding, recorder, video, fps)
@@ -602,6 +622,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                     }
                     boundCamera = boundVideo.binding.camera
                     videoRecorder = boundVideo.recorder
+                    videoCapture = boundVideo.video
                     imageCapture = boundVideo.binding.photo
                     canTakePhotoDuringVideo = boundVideo.binding.photo != null
                     boundPhotoFormat = effectivePhotoFormat
@@ -632,6 +653,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                         },
                         jpegQuality = settings.photoQuality,
                         photoFormat = effectivePhotoFormat,
+                        targetRotation = captureRotation,
                         nightModeSupported = nightModeSupported,
                         effectiveLens = effectiveLens,
                         hasFlash = hasFlash,
@@ -639,6 +661,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                     ) ?: throw IllegalStateException("Falha ao abrir a câmera em modo foto")
                     boundCamera = binding.camera
                     imageCapture = binding.photo
+                    videoCapture = null
                     videoRecorder = null
                     boundPhotoFormat = binding.photoFormat
                     boundNightMode = nightModeEnabled && binding.usesNightMode
@@ -755,6 +778,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
         photoOptions: List<PhotoSizeOption>,
         jpegQuality: Int,
         photoFormat: PhotoFormat,
+        targetRotation: Int,
         videoAspectLabel: String,
     ): VideoBinding? {
         val fallbackTarget = photoOptions
@@ -774,6 +798,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                     targetSize = target,
                     jpegQuality = jpegQuality,
                     photoFormat = photoFormat,
+                    targetRotation = targetRotation,
                 )
             }.getOrNull() ?: continue
             val group = UseCaseGroup.Builder()
@@ -1418,6 +1443,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
             contentValues,
         ).build()
 
+        capture.targetRotation = captureTargetRotation()
         capture.takePicture(
             outputOptions,
             mainExecutor,
@@ -1565,6 +1591,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
         ).setContentValues(contentValues).build()
 
         try {
+            videoCapture?.targetRotation = captureTargetRotation()
             val pending = recorder.prepareRecording(getApplication(), outputOptions)
             if (
                 hasAudio &&
@@ -1697,6 +1724,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
         bindGeneration++
         camera = null
         imageCapture = null
+        videoCapture = null
         videoRecorder = null
         currentZoom = 1f
         cameraProvider?.unbindAll()
@@ -1727,6 +1755,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
         bindGeneration++
         camera = null
         imageCapture = null
+        videoCapture = null
         videoRecorder = null
         cameraProvider?.unbindAll()
     }
@@ -1831,6 +1860,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
         selectedPhotoSize: PhotoSize?,
         jpegQuality: Int,
         photoFormat: PhotoFormat,
+        targetRotation: Int,
         nightModeSupported: Boolean,
         effectiveLens: CameraLens,
         hasFlash: Boolean,
@@ -1845,6 +1875,7 @@ class CameraViewModel(application: Application) : AndroidViewModel(application) 
                     targetSize = attempt.targetSize?.let { Size(it.width, it.height) },
                     jpegQuality = jpegQuality,
                     photoFormat = attempt.photoFormat,
+                    targetRotation = targetRotation,
                 )
                 if (effectiveLens.isFront) {
                     capture.screenFlash = screenFlash

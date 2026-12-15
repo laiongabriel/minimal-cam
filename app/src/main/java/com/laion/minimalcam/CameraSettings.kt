@@ -193,6 +193,10 @@ internal fun iconRotationForGravity(
     }
 }
 
+internal fun captureRotationForOrientation(orientationDegrees: Int): Int {
+    return ((orientationDegrees % 360) + 360) % 360
+}
+
 private const val ROTATION_MIN_TILT_DEGREES = 30f
 private const val ROTATION_DEAD_ZONE_DEGREES = 60f
 

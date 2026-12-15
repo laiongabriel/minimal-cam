@@ -66,7 +66,7 @@ The four screens above are captured on the Android Emulator using its virtual ca
 - **Photo during video** when the device can bind both use cases; the button hides itself when it cannot.
 - **JPEG quality** 100%, 95%, 90%, or 85%; real video resolutions and frame rates with automatic fallback to 30 fps when needed.
 - **Built-in gallery**: grid, filmstrip viewer, multi-select, share, delete, and zoom. Videos open in the external player via `ACTION_VIEW` — there is no built-in media player.
-- **Portrait-first**: the camera, gallery, and settings stay in portrait; when you rotate the phone, only the camera icons follow gravity.
+- **Portrait-first UI**: the app stays in portrait; when you rotate the phone, the camera icons follow gravity and photos/videos are saved in the matching orientation (3:4 becomes 4:3, 9:16 becomes 16:9).
 
 ## Privacy and permissions
 

@@ -323,7 +323,10 @@ fun CameraScreen(viewModel: CameraViewModel) {
                 val z = event.values[2]
                 if (x == 0f && y == 0f) return
                 val normalized = iconRotationForGravity(x, y, z, iconRotationTarget)
-                if (normalized != iconRotationTarget) iconRotationTarget = normalized
+                if (normalized != iconRotationTarget) {
+                    iconRotationTarget = normalized
+                    viewModel.setDeviceOrientation(normalized)
+                }
             }
 
             override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit

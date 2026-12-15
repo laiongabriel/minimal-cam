@@ -21,6 +21,7 @@ internal fun buildImageCapture(
     targetSize: Size?,
     jpegQuality: Int,
     photoFormat: PhotoFormat,
+    targetRotation: Int = Surface.ROTATION_0,
 ): ImageCapture {
     val characteristics = runCatching {
         Camera2Interop.getCameraCharacteristics(cameraInfo)
@@ -54,7 +55,7 @@ internal fun buildImageCapture(
         TAG,
         "Captura: id=$cameraId " +
             "aspect=${photoAspect.label} target=$targetSize " +
-            "quality=$jpegQuality format=$photoFormat " +
+            "quality=$jpegQuality format=$photoFormat rotation=$targetRotation " +
             "EDGE_MODE=${edgeMode.label()} NOISE_REDUCTION_MODE=${noiseReductionMode.label()}",
     )
 
@@ -84,7 +85,7 @@ internal fun buildImageCapture(
     val builder = ImageCapture.Builder()
         .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
         .setJpegQuality(jpegQuality)
-        .setTargetRotation(Surface.ROTATION_0)
+        .setTargetRotation(targetRotation)
 
     if (targetSize != null) {
         // O ResolutionSelector público não expressa 1:1/Full; a lista ordenada
