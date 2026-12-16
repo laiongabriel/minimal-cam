@@ -36,8 +36,8 @@ Minimal Cam started from frustration with Samsung's stock camera — especially 
 ## Download
 
 <p align="center">
-  <a href="https://github.com/laiongabriel/minimal-cam/releases/download/v1.0.0/MinimalCam-1.0.0.apk">
-    <img src="https://img.shields.io/badge/Download-MinimalCam--1.0.0.apk-000000?style=for-the-badge&logo=android&logoColor=white" alt="Download MinimalCam-1.0.0.apk">
+  <a href="https://github.com/laiongabriel/minimal-cam/releases/download/v1.0.1/MinimalCam-1.0.1.apk">
+    <img src="https://img.shields.io/badge/Download-MinimalCam--1.0.1.apk-000000?style=for-the-badge&logo=android&logoColor=white" alt="Download MinimalCam-1.0.1.apk">
   </a>
 </p>
 

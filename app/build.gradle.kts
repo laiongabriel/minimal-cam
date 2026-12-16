@@ -6,8 +6,8 @@ plugins {
     alias(libs.plugins.ktlint)
 }
 
-val appVersionName = "1.0.0"
-val appVersionCode = 1
+val appVersionName = "1.0.1"
+val appVersionCode = 2
 
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
